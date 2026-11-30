@@ -39,9 +39,8 @@ I started the Pickle Rick room on TryHackMe and deployed the target machine. Onc
 The assigned target IP address was recorded before proceeding with the assessment.
 
 **Screenshot:**
-
-- `questions.png` – TryHackMe room questions and objectives.
-- `ip_address.png` – Target IP address provided after starting the machine.
+![Step1](questions.png)
+![Step2](ip_address.png)
 
 ### 3.2 Network Reconnaissance Using Nmap
 
@@ -71,7 +70,7 @@ Since the web server was accessible, I proceeded to investigate the website thro
 
 **Screenshot:**
 
-- `open_ports.png` – Nmap scan showing the discovered open ports.
+![Step3](open_ports.png)
 
 ### 3.3 Web Application Enumeration
 
@@ -83,7 +82,7 @@ This was an important finding because information exposed in HTML comments can s
 
 **Screenshot:**
 
-- `view_page_source.png` – Homepage source code showing the discovered username.
+![Step4](view_page_source.png)
 
 #### Directory and File Enumeration Using Gobuster
 
@@ -108,9 +107,9 @@ These discoveries provided additional opportunities for investigating the web ap
 
 **Screenshots:**
 
-- `directory_enum.png` – Gobuster enumeration command.
-- `gobuster_results.png` – Results returned by Gobuster.
-- `assets.png` – Accessible assets directory discovered during enumeration.
+![Step5](directory_enum.png)
+![Step6](gobuster_results.png)
+![Step7](assets.png)
 
 #### Inspecting robots.txt
 
@@ -122,7 +121,7 @@ Combined with the username discovered earlier in the homepage source code, this 
 
 **Screenshot:**
 
-- `robots.png` – robots.txt containing the unusual string.
+![Step8](robots.png)
 
 ### 3.4 Initial Access and Command Injection
 
@@ -144,8 +143,8 @@ This indicated a command injection vulnerability that could be exploited to inte
 
 **Screenshots:**
 
-- `portal.png` – Login portal discovered during enumeration.
-- `contents.png` – Output of the `ls -la` command through the input field.
+![Step9](portal.png)
+![Step10](contents.png)
 
 #### Handling Restricted Commands
 
@@ -154,8 +153,7 @@ I attempted to use the `cat` command to read a file containing one of the flags.
 Rather than continuing with an approach that was restricted by the application, I decided to establish a reverse shell. This would provide a more interactive command-line session and make further enumeration easier.
 
 **Screenshot:**
-
-- `disabled_command.png` – Attempt to execute the restricted `cat` command.
+![Step11](disabled_command.png)
 
 ### 3.5 Establishing a Reverse Shell
 
@@ -171,7 +169,7 @@ The command returned the location of the Python 3 executable, confirming that Py
 
 **Screenshot:**
 
-- `python3_check.png` – Checking for Python 3 on the target system.
+![Step12](python3_check.png)
 
 #### Preparing the Netcat Listener
 
@@ -183,7 +181,7 @@ The listener was configured to wait for an incoming connection from the target m
 
 **Screenshot:**
 
-- `listener.png` – Netcat listener running on the attacker machine.
+-![Step13](listener.png)
 
 #### Generating the Reverse Shell Payload
 
@@ -195,8 +193,8 @@ Using the VPN interface address was important because it allowed the target mach
 
 **Screenshots:**
 
-- `revshell.png` – Generating the Python reverse shell payload using revshells.com.
-- `revshell_command.png` – Executing the generated payload through the vulnerable web application's input field.
+-![Step14](revshell.png)
+-![Step15](revshell_command.png)
 
 #### Successful Reverse Shell Connection
 
@@ -208,7 +206,7 @@ I now had an interactive shell that allowed me to perform further enumeration an
 
 **Screenshot:**
 
-- `revshell_successful.png` – Netcat showing the established reverse shell connection.
+-![Step16](revshell_successful.png)
 
 ### 3.6 Flag Discovery and Filesystem Enumeration
 
@@ -235,7 +233,7 @@ I located Rick's directory and continued exploring its contents until I discover
 
 **Screenshot:**
 
-- `second_flag.png` – Second flag discovered within Rick's directory.
+-![Step17](second_flag.png)
 
 ### 3.7 Privilege Escalation
 
@@ -275,8 +273,7 @@ ls -la
 ```
 
 **Screenshot:**
-
-- `root_flag.png` – Privilege enumeration using sudo and successful escalation to root, followed by retrieval of the final flag.
+-![Step18](root_flag.png)
 
 ### 3.8 Lab Completion
 
@@ -287,9 +284,8 @@ All three flags were accepted, and the room displayed 100% completion.
 I subsequently terminated the target machine.
 
 **Screenshots:**
-
-- `terminate_machine.png` – Terminating the target machine after completing the exercise.
-- `room_completed.png` – TryHackMe confirming successful completion with all three flags correct.
+-![Step19](terminate_machine.png)
+-![Step20](room_completed.png)
 
 ## 4. Challenges Encountered
 
